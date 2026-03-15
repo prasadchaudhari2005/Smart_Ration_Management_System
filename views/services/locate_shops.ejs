@@ -1,0 +1,339 @@
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+<!-- Leaflet Routing Machine -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css" />
+<script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js"></script>
+
+<style>
+    #map {
+        height: 500px;
+        width: 100%;
+        border-radius: 8px;
+        z-index: 1;
+    }
+
+    .shop-marker-popup .leaflet-popup-content-wrapper {
+        border-radius: 8px;
+    }
+
+    .leaflet-routing-container {
+        display: none;
+    }
+</style>
+
+<div class="row mb-4">
+    <div class="col-12 text-center">
+        <h3 class="fw-bold text-success">📍 Locate Fair Price Shops</h3>
+        <p class="text-muted">Find Ration Shops, Switch to Satellite View, and Get Navigation</p>
+
+        <div class="row justify-content-center mt-3">
+            <div class="col-md-6">
+                <div class="input-group mb-3 shadow-sm">
+                    <button class="btn btn-primary" type="button" id="btn-gps" onclick="getLocation()">
+                        <i class="fas fa-crosshairs me-2"></i> Locate Me (GPS)
+                    </button>
+                    <input type="text" class="form-control" id="search-input"
+                        placeholder="Enter City or Area (e.g. Nashik)..." onkeyup="filterShops()">
+                    <button class="btn btn-outline-success" type="button" onclick="searchCity()">
+                        <i class="fas fa-search me-2"></i> Search
+                    </button>
+                </div>
+                <div id="status-msg" class="text-primary small fw-bold"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card shadow-sm border-0 overflow-hidden">
+            <div id="map"></div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4" id="shop-list">
+    <% shops.forEach(shop=> { %>
+        <div class="col-md-6 col-lg-4 shop-item" data-lat="<%= shop.latitude %>" data-lon="<%= shop.longitude %>"
+            data-name="<%= shop.shop_name.toLowerCase() %>" data-loc="<%= shop.location.toLowerCase() %>">
+
+            <div class="card card-custom h-100 hover-shadow border-0 shadow-sm transition-all">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <h5 class="fw-bold text-dark shop-title">
+                            <%= shop.shop_name %>
+                        </h5>
+                        <div class="d-flex flex-column align-items-end">
+                            <span class="badge bg-success mb-1">Open</span>
+                            <!-- Added visible distance tag -->
+                            <span class="badge bg-warning text-dark distance-badge" style="display:none;"></span>
+                        </div>
+                    </div>
+
+                    <!-- Dedicated Distance Display Line -->
+                    <p class="distance-display text-primary fw-bold small mb-2" style="display:none;">
+                        <i class="fas fa-route me-2"></i> <span class="val"></span> away
+                    </p>
+
+                    <p class="text-muted small mb-2"><i class="fas fa-map-marker-alt text-danger me-2"></i>
+                        <%= shop.location %>
+                    </p>
+                    <p class="text-muted small mb-3"><i class="fas fa-user text-primary me-2"></i>
+                        <%= shop.dealer_name %>
+                    </p>
+
+                    <button class="btn btn-sm btn-outline-info w-100"
+                        onclick="focusOnMap(<%= shop.latitude %>, <%= shop.longitude %>, '<%= shop.shop_name %>')">
+                        <i class="fas fa-eye me-1"></i> View on Map
+                    </button>
+
+                    <hr class="my-2 opacity-25">
+
+                    <div class="d-flex justify-content-between text-center mt-3">
+                        <div class="bg-light rounded p-2 flex-fill me-1">
+                            <small class="d-block text-muted" style="font-size: 0.7rem;">Rice</small>
+                            <span class="fw-bold text-success">
+                                <%= shop.rice_stock %>kg
+                            </span>
+                        </div>
+                        <div class="bg-light rounded p-2 flex-fill me-1">
+                            <small class="d-block text-muted" style="font-size: 0.7rem;">Wheat</small>
+                            <span class="fw-bold text-success">
+                                <%= shop.wheat_stock %>kg
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-white border-0 pb-3 pt-0">
+                    <button onclick="drawRoute(<%= shop.latitude || 0 %>, <%= shop.longitude || 0 %>); scrollToMap();"
+                        class="btn btn-primary w-100 rounded-pill btn-sm fw-bold">
+                        <i class="fas fa-location-arrow me-2"></i> Show Route on Map
+                    </button>
+                    <small class="d-block text-center text-muted mt-2" style="font-size:0.7rem;">
+                        (Calculates path from your GPS location)
+                    </small>
+                </div>
+            </div>
+        </div>
+        <% }) %>
+</div>
+
+<script>
+    var osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' });
+    var satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { attribution: 'Tiles &copy; Esri' });
+
+    var map = L.map('map', { center: [20.9042, 74.7749], zoom: 12, layers: [osm] });
+
+    L.control.layers({ "Street Map": osm, "Satellite View": satellite }).addTo(map);
+
+    var markers = [];
+    var routeControl = null;
+    var currentUserLat = null;
+    var currentUserLon = null;
+
+    var shopData = [
+        <% shops.forEach(function (shop, index) { %>
+    {
+        name: "<%= shop.shop_name %>",
+        lat: <%= shop.latitude || 20.90 %> ,
+        lon: <%= shop.longitude || 74.77 %>,
+        location: "<%= shop.location %>",
+        dealer: "<%= shop.dealer_name %>",
+        details: "Rice: <%= shop.rice_stock %>kg | Wheat: <%= shop.wheat_stock %>kg",
+        searchStr: "<%= shop.shop_name.toLowerCase() %> <%= shop.location.toLowerCase() %>"
+    } <%= index < shops.length - 1 ? ',' : '' %>
+        <% }); %>
+    ];
+
+    shopData.forEach(shop => {
+        if (shop.lat && shop.lon) {
+            var m = L.marker([shop.lat, shop.lon]);
+            m.bindPopup(`
+                <div class='text-center'>
+                    <h6 class='fw-bold mb-1'>${shop.name}</h6>
+                    <small class='text-muted'>${shop.location}</small><br>
+                    <span class='badge bg-light text-dark border my-1'>${shop.details}</span><br>
+                    <button class='btn btn-sm btn-success w-100 mt-2' onclick='drawRoute(${shop.lat}, ${shop.lon})'>
+                        <i class='fas fa-directions'></i> Navigate Here
+                    </button>
+                </div>
+            `);
+            m.shopData = shop;
+            m.addTo(map);
+            markers.push(m);
+        }
+    });
+
+    function filterShops() {
+        const input = document.getElementById('search-input').value.toLowerCase();
+        const listItems = document.querySelectorAll('.shop-item');
+        var visibleMarkers = [];
+
+        listItems.forEach(item => {
+            const name = item.getAttribute('data-name');
+            const loc = item.getAttribute('data-loc');
+            if (name.includes(input) || loc.includes(input)) {
+                item.style.display = 'block';
+            } else {
+                item.style.display = 'none';
+            }
+        });
+
+        markers.forEach(m => {
+            if (m.shopData.searchStr.includes(input)) {
+                if (!map.hasLayer(m)) m.addTo(map);
+                visibleMarkers.push(m);
+            } else {
+                map.removeLayer(m);
+            }
+        });
+
+        if (visibleMarkers.length > 0) {
+            var group = new L.FeatureGroup(visibleMarkers);
+            map.fitBounds(group.getBounds().pad(0.2));
+            document.getElementById('status-msg').innerHTML = `<i class='fas fa-check'></i> Found ${visibleMarkers.length} shops matching "${input}"`;
+        } else {
+            document.getElementById('status-msg').innerHTML = `<span class='text-danger'>No shops found matching "${input}"</span>`;
+        }
+    }
+
+    function drawRoute(destLat, destLon) {
+        if (!currentUserLat || !currentUserLon) {
+            document.getElementById('status-msg').innerHTML = "<i class='fas fa-spinner fa-spin'></i> Getting your GPS location for route...";
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition((pos) => {
+                    currentUserLat = pos.coords.latitude;
+                    currentUserLon = pos.coords.longitude;
+
+                    L.marker([currentUserLat, currentUserLon], {
+                        icon: L.icon({
+                            iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-green.png',
+                            shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
+                            iconSize: [25, 41], iconAnchor: [12, 41], popupAnchor: [1, -34], shadowSize: [41, 41]
+                        })
+                    }).addTo(map).bindPopup("You are here").openPopup();
+
+                    updateDistances(currentUserLat, currentUserLon);
+                    executeRouting(currentUserLat, currentUserLon, destLat, destLon);
+                }, showError);
+            } else {
+                alert("GPS not supported.");
+            }
+            return;
+        }
+        executeRouting(currentUserLat, currentUserLon, destLat, destLon);
+    }
+
+    function executeRouting(lat1, lon1, lat2, lon2) {
+        if (routeControl) map.removeControl(routeControl);
+
+        routeControl = L.Routing.control({
+            waypoints: [L.latLng(lat1, lon1), L.latLng(lat2, lon2)],
+            routeWhileDragging: false,
+            router: L.Routing.osrmv1({ serviceUrl: 'https://router.project-osrm.org/route/v1' }),
+            lineOptions: { styles: [{ color: '#007bff', opacity: 0.8, weight: 6 }] },
+            createMarker: function () { return null; },
+            addWaypoints: false
+        }).addTo(map);
+
+        document.getElementById('status-msg').innerHTML = "<b><i class='fas fa-route'></i> Route Calculated! Follow the blue line.</b>";
+    }
+
+    function focusOnMap(lat, lon, name) {
+        document.getElementById('map').scrollIntoView({ behavior: "smooth" });
+        map.setView([lat, lon], 16);
+        markers.forEach(m => {
+            if (m.getLatLng().lat === lat && m.getLatLng().lng === lon) m.openPopup();
+        });
+    }
+
+    function scrollToMap() {
+        document.getElementById('map').scrollIntoView({ behavior: "smooth" });
+    }
+
+    function getLocation() {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition((pos) => {
+                currentUserLat = pos.coords.latitude;
+                currentUserLon = pos.coords.longitude;
+
+                map.setView([currentUserLat, currentUserLon], 14);
+
+                L.marker([currentUserLat, currentUserLon], {
+                    icon: L.icon({
+                        iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-green.png',
+                        shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
+                        iconSize: [25, 41], iconAnchor: [12, 41], popupAnchor: [1, -34], shadowSize: [41, 41]
+                    })
+                }).addTo(map).bindPopup("You are here").openPopup();
+
+                document.getElementById('status-msg').innerHTML = "GPS Location Found.";
+
+                updateDistances(currentUserLat, currentUserLon);
+
+            }, showError);
+        }
+    }
+
+    function searchCity() {
+        filterShops();
+    }
+
+    function updateDistances(uLat, uLon) {
+        const shopElements = Array.from(document.querySelectorAll('.shop-item'));
+        const container = document.getElementById('shop-list');
+
+        shopElements.forEach(el => {
+            const sLat = parseFloat(el.getAttribute('data-lat'));
+            const sLon = parseFloat(el.getAttribute('data-lon'));
+            if (sLat && sLon) {
+                const dist = calculateDistance(uLat, uLon, sLat, sLon);
+                el.setAttribute('data-dist', dist);
+
+                // Update badge
+                const badge = el.querySelector('.distance-badge');
+                if (badge) {
+                    badge.innerText = dist.toFixed(1) + " km";
+                    badge.style.display = 'inline-block';
+                }
+
+                // Update new display line
+                const distDisplay = el.querySelector('.distance-display');
+                if (distDisplay) {
+                    distDisplay.querySelector('.val').innerText = dist.toFixed(1) + " km";
+                    distDisplay.style.display = 'block';
+                }
+            }
+        });
+
+        shopElements.sort((a, b) => parseFloat(a.getAttribute('data-dist')) - parseFloat(b.getAttribute('data-dist')));
+        shopElements.forEach(el => container.appendChild(el));
+    }
+
+    function showError(error) {
+        document.getElementById('status-msg').innerText = "GPS Error: " + error.message;
+    }
+
+    function calculateDistance(lat1, lon1, lat2, lon2) {
+        const R = 6371;
+        const dLat = (lat2 - lat1) * Math.PI / 180;
+        const dLon = (lon2 - lon1) * Math.PI / 180;
+        const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+            Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+            Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        return R * c;
+    }
+
+    // Auto-Attempt Location on Load
+    window.onload = function () {
+        if (navigator.geolocation) {
+            // We don't want to alert if denied on load, just try silently or just wait for user
+            // But user requested "once card is shown", so we try.
+            getLocation();
+        }
+    };
+</script>

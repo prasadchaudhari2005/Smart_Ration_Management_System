@@ -1,0 +1,33 @@
+PROJECT OBJECTIVES: SMART RATION MANAGEMENT SYSTEM
+
+1. CORE SYSTEM GOALS
+- Replace manual/inefficient ration distribution with a digital, transparent system.
+- Manage three key user roles: Citizens (Beneficiaries), Shopkeepers (Dealers), and Admins (Government/District Officers).
+- Automate entitlement calculations based on card type (PHH, AAY, NPHH).
+
+2. AUTHENTICATION & SECURITY
+- Secure Login: MPIN for Citizens, Password/Email for Shopkeepers and Admins.
+- OTP Integration: Verify users via mobile number (indicated by smsService.js and otp.ejs).
+
+3. RATION & INVENTORY MANAGEMENT
+- Real-time Stock Tracking: Monitor Rice, Wheat, Sugar, and Oil stocks at each shop.
+- Transaction Logging: Record every issuance of ration to prevent leakage/corruption.
+- Entitlement Rules: Enforce limits automatically (e.g., Rice 5kg/person for PHH).
+
+4. TRANSPARENCY & ACCOUNTABILITY FEATURES
+- Shop Status Updates: Crowd-sourced "Open/Closed" status from users.
+- Ratings & Reviews: Allow citizens to rate shops and leave feedback.
+- Evidence Locker: Enable citizens to upload photo/audio proof of malpractice.
+- Community Wall: A space for users to post updates or issues visible to the community.
+- Complaints System: Track and resolve issues reported by citizens (Anonymous options available).
+
+5. CITIZEN CONVENIENCE
+- Digital Queue / Appointments: Book slots to visit the ration shop and avoid long lines.
+- Online Applications: Apply for new ration cards or corrections online.
+- Donation Service: Allow users to donate their entitlement to NGOs/Needs.
+- Localization: Support multiple languages (Hindi/English) for better accessibility (i18n.js).
+
+6. TECHNICAL ARCHITECTURE
+- Backend: Node.js with Express.
+- Database: MySQL for structured data storage (Users, Shops, Transactions, Logs).
+- Frontend: EJS Templates (Server-side rendering).

@@ -1,0 +1,91 @@
+<div class="row justify-content-center">
+    <!-- Complaint Form -->
+    <div class="col-md-6 mb-4">
+        <div class="card card-custom h-100">
+            <div class="card-header bg-danger text-white fw-bold">
+                ⚠️ File a Complaint
+            </div>
+            <div class="card-body">
+                <% if (success) { %>
+                    <div class="alert alert-success">
+                        <%= success %>
+                    </div>
+                    <% } %>
+                        <% if (error) { %>
+                            <div class="alert alert-danger">
+                                <%= error %>
+                            </div>
+                            <% } %>
+
+                                <form action="/services/complaint" method="POST">
+                                    <div class="mb-3">
+                                        <label class="form-label">Shop ID / Name (Optional)</label>
+                                        <input type="number" name="shop_id" class="form-control"
+                                            placeholder="Enter Shop ID (e.g., 1)" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Issue Description</label>
+                                        <textarea name="description" class="form-control" rows="4"
+                                            placeholder="Describe the issue (e.g., Less ration given, Shop closed during hours)..."
+                                            required></textarea>
+                                    </div>
+
+                                    <div class="form-check mb-3">
+                                        <input class="form-check-input" type="checkbox" name="is_anonymous"
+                                            id="anonCheck">
+                                        <label class="form-check-label" for="anonCheck">
+                                            File Anonymously (Hide my name)
+                                        </label>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-danger w-100">Submit Complaint</button>
+                                    <small class="text-muted d-block mt-2 text-center">
+                                        <i class="fas fa-shield-alt"></i> Your identity is protected by our
+                                        zero-retribution policy.
+                                    </small>
+                                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Evidence Locker -->
+    <div class="col-md-5 mb-4">
+        <div class="card card-custom h-100 bg-light border-0">
+            <div class="card-header bg-dark text-white fw-bold">
+                🔒 Evidence Locker
+            </div>
+            <div class="card-body">
+                <p class="small text-muted mb-4">
+                    Captured a photo or audio of misconduct? Upload it securely here.
+                    Evidence is encrypted and only accessible by high-level vigilance officers.
+                </p>
+
+                <form action="/services/evidence" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Related Shop ID</label>
+                        <input type="number" name="shop_id" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Upload Evidence</label>
+                        <input type="file" class="form-control" disabled title="Upload disabled in demo">
+                        <small class="text-danger">* File upload simulated for demo</small>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Description of Evidence</label>
+                        <textarea name="description" class="form-control" rows="2"
+                            placeholder="What does this proof show?"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-dark w-100">🔒 Secure Upload</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-12 text-center">
+        <h3 class="fw-bold mb-4">We Draft It For You 🤖</h3>
+        <p class="text-muted">Don't know how to write a formal complaint? Use our helper.</p>
+        <button class="btn btn-outline-primary rounded-pill px-4">Generate "Ration Helper" Form</button>
+    </div>
+</div>

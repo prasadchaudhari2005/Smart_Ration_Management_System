@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Ration Card | Govt. of India</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .card-custom {
+            background: linear-gradient(135deg, #fffbf0 0%, #fff 100%);
+            border: 2px solid #e6b400;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .emblem {
+            width: 50px;
+            opacity: 0.8;
+        }
+
+        .card-header-gov {
+            border-bottom: 2px solid #e6b400;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .member-badge {
+            font-size: 0.8rem;
+            background: #e3f2fd;
+            color: #0d47a1;
+            padding: 5px 10px;
+            border-radius: 20px;
+        }
+
+        .verified-stamp {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 80px;
+            opacity: 0.2;
+            transform: rotate(-20deg);
+        }
+    </style>
+</head>
+
+<body class="d-flex align-items-center justify-content-center min-vh-100 p-3">
+
+    <div class="card card-custom p-4 w-100" style="max-width: 400px; position: relative;">
+        <!-- Watermark -->
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg" class="verified-stamp">
+
+        <!-- Header -->
+        <div class="card-header-gov text-center">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg" class="emblem mb-2">
+            <h6 class="fw-bold text-uppercase mb-0 text-dark">Government of India</h6>
+            <small class="text-muted text-uppercase">Department of Food & Public Distribution</small>
+            <div class="mt-2 badge bg-warning text-dark shadow-sm">E-RATION CARD</div>
+        </div>
+
+        <!-- Details -->
+        <div class="card-body p-0">
+            <div class="text-center mb-4">
+                <img src="https://ui-avatars.com/api/?name=<%= user.name %>&size=128&background=random"
+                    class="rounded-circle border border-3 border-white shadow-sm" width="80">
+                <h5 class="fw-bold mt-2 mb-0">
+                    <%= user.name %>
+                </h5>
+                <small class="text-muted">Head of Family</small>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-6">
+                    <small class="text-muted d-block small">Card Number</small>
+                    <span class="fw-bold text-dark font-monospace">
+                        <%= card.card_number %>
+                    </span>
+                </div>
+                <div class="col-6 text-end">
+                    <small class="text-muted d-block small">Card Type</small>
+                    <span class="badge <%= card.card_type === 'PHH' ? 'bg-success' : 'bg-primary' %>">
+                        <%= card.card_type %>
+                    </span>
+                </div>
+                <div class="col-12 mt-2">
+                    <small class="text-muted d-block small">Address</small>
+                    <span class="fw-bold text-dark" style="font-size: 0.9rem;">District Court Road, Near Dr Zende
+                        Hospital, Dhule, Maharashtra</span>
+                </div>
+                <!-- UID Masked -->
+                <div class="col-12 mt-2">
+                    <small class="text-muted d-block small">Aadhaar (UID)</small>
+                    <span class="fw-bold text-dark font-monospace">XXXX-XXXX-<%= user.aadhaar_number.slice(-4) %></span>
+                </div>
+            </div>
+
+            <hr class="my-3">
+
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="member-badge"><i class="fas fa-users me-1"></i>
+                    <%= card.members_count %> Members
+                </span>
+                <span class="member-badge"><i class="fas fa-store me-1"></i> Shop #<%= card.assigned_shop_id %></span>
+            </div>
+
+            <div class="mt-4 text-center">
+                <small class="text-success fw-bold"><i class="fas fa-check-circle me-1"></i> Digitally Verified</small>
+                <div class="text-muted" style="font-size: 0.6rem;">Last Sync: <%= new Date().toLocaleDateString() %>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

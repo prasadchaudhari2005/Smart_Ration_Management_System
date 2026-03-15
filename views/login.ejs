@@ -1,0 +1,213 @@
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="gov-card p-4 animate-up">
+                <!-- Govt Header -->
+                <div class="gov-header">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg"
+                        class="gov-emblem-small" alt="Emblem">
+                    <h4 class="gov-title mt-2">E-Ration Seva</h4>
+                    <small class="text-uppercase text-muted fw-bold" style="font-size: 0.65rem;">Department of Food &
+                        Public Distribution</small>
+                </div>
+
+                <% if (error && error.length> 0) { %>
+                    <div class="alert alert-danger shadow-sm border-0 small py-2 fade show">
+                        <i class="fas fa-exclamation-circle me-2"></i>
+                        <%= error %>
+                    </div>
+                    <% } %>
+                        <% if (success && success.length> 0) { %>
+                            <div class="alert alert-success shadow-sm border-0 small py-2 fade show">
+                                <i class="fas fa-check-circle me-2"></i>
+                                <%= success %>
+                            </div>
+                            <% } %>
+
+                                <ul class="nav nav-tabs nav-justified mb-4" id="pills-tab" role="tablist">
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link active fw-bold" id="pills-citizen-tab"
+                                            data-bs-toggle="pill" data-bs-target="#pills-citizen" type="button"
+                                            role="tab"><i class="fas fa-user me-2"></i>Citizen</button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link fw-bold" id="pills-shop-tab" data-bs-toggle="pill"
+                                            data-bs-target="#pills-shop" type="button" role="tab"><i
+                                                class="fas fa-store me-2"></i>Shopkeeper</button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link fw-bold" id="pills-official-tab" data-bs-toggle="pill"
+                                            data-bs-target="#pills-official" type="button" role="tab"><i
+                                                class="fas fa-user-shield me-2"></i>Official</button>
+                                    </li>
+                                </ul>
+
+                                <div class="tab-content" id="pills-tabContent">
+                                    <!-- Citizen Login -->
+                                    <div class="tab-pane fade show active" id="pills-citizen" role="tabpanel">
+                                        <!-- Login Type Toggle -->
+                                        <div class="d-flex justify-content-center mb-4">
+                                            <div class="btn-group shadow-sm" role="group">
+                                                <input type="radio" class="btn-check" name="loginType" id="loginOtp"
+                                                    autocomplete="off" checked onchange="toggleLogin('otp')">
+                                                <label class="btn btn-outline-primary btn-sm px-3 fw-bold"
+                                                    for="loginOtp">OTP Login</label>
+
+                                                <input type="radio" class="btn-check" name="loginType" id="loginMpin"
+                                                    autocomplete="off" onchange="toggleLogin('mpin')">
+                                                <label class="btn btn-outline-primary btn-sm px-3 fw-bold"
+                                                    for="loginMpin">MPIN Login</label>
+                                            </div>
+                                        </div>
+
+                                        <!-- OTP Login Form -->
+                                        <div id="otpSection">
+                                            <form action="/auth/citizen/otp" method="POST">
+                                                <div class="mb-4">
+                                                    <label class="gov-label text-uppercase small fw-bold">Aadhaar /
+                                                        Mobile Verification</label>
+                                                    <div class="input-group">
+                                                        <span class="input-group-text bg-white border-end-0"><i
+                                                                class="fas fa-fingerprint text-success"></i></span>
+                                                        <input type="text" name="aadhaar" maxlength="12"
+                                                            class="form-control form-control-gov border-start-0 ps-0"
+                                                            placeholder="Enter 12-digit Aadhaar / 10-digit Mobile"
+                                                            required style="font-size: 1.1rem;"
+                                                            oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                                                    </div>
+                                                    <div class="form-text small mt-2 text-muted"><i
+                                                            class="fas fa-lock me-1"></i> Your data is end-to-end
+                                                        encrypted.
+                                                    </div>
+                                                </div>
+                                                <button type="submit" class="btn w-100 shadow fw-bold text-white"
+                                                    style="background: #000080; padding: 12px; border-radius: 6px;">
+                                                    SEND OTP <i class="fas fa-paper-plane ms-2"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+
+                                        <!-- MPIN Login Form -->
+                                        <div id="mpinSection" style="display: none;">
+                                            <form action="/auth/citizen/mpin-login" method="POST">
+                                                <div class="mb-3">
+                                                    <label class="gov-label text-uppercase small fw-bold">Aadhaar /
+                                                        Mobile</label>
+                                                    <div class="input-group">
+                                                        <span class="input-group-text bg-white border-end-0"><i
+                                                                class="fas fa-user text-primary"></i></span>
+                                                        <input type="text" name="aadhaar_mpin" maxlength="12"
+                                                            class="form-control form-control-gov border-start-0 ps-0"
+                                                            placeholder="Aadhaar or Mobile Number" required
+                                                            oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                                                    </div>
+                                                </div>
+                                                <div class="mb-4">
+                                                    <label class="gov-label text-uppercase small fw-bold">Enter 6-digit
+                                                        MPIN</label>
+                                                    <div class="input-group">
+                                                        <span class="input-group-text bg-white border-end-0"><i
+                                                                class="fas fa-key text-warning"></i></span>
+                                                        <input type="password" name="mpin" maxlength="6"
+                                                            class="form-control form-control-gov border-start-0 ps-0"
+                                                            placeholder="******" required
+                                                            oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                                                    </div>
+                                                </div>
+                                                <button type="submit" class="btn w-100 shadow fw-bold text-white"
+                                                    style="background: #28a745; padding: 12px; border-radius: 6px;">
+                                                    LOGIN SECURELY <i class="fas fa-sign-in-alt ms-2"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+
+                                        <div class="text-center mt-3">
+                                            <a href="/auth/citizen/register"
+                                                class="text-decoration-none small fw-bold text-primary">New Citizen?
+                                                Register Here</a>
+                                        </div>
+
+                                        <script>
+                                            function toggleLogin(type) {
+                                                if (type === 'otp') {
+                                                    document.getElementById('otpSection').style.display = 'block';
+                                                    document.getElementById('mpinSection').style.display = 'none';
+                                                } else {
+                                                    document.getElementById('otpSection').style.display = 'none';
+                                                    document.getElementById('mpinSection').style.display = 'block';
+                                                }
+                                            }
+                                        </script>
+                                    </div>
+
+                                    <!-- Shopkeeper Login -->
+                                    <div class="tab-pane fade" id="pills-shop" role="tabpanel">
+                                        <form action="/auth/shop/login" method="POST">
+                                            <div class="mb-3">
+                                                <label class="gov-label">Dealer Lic ID / Email</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text bg-light border-end-0"><i
+                                                            class="fas fa-id-card text-muted"></i></span>
+                                                    <input type="text" name="username"
+                                                        class="form-control form-control-gov border-start-0"
+                                                        placeholder="e.g. FPS-101 or Email" required>
+                                                </div>
+                                            </div>
+                                            <div class="mb-4">
+                                                <label class="gov-label">Secure Password</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text bg-light border-end-0"><i
+                                                            class="fas fa-key text-muted"></i></span>
+                                                    <input type="password" name="password"
+                                                        class="form-control form-control-gov border-start-0"
+                                                        placeholder="Enter Password" required>
+                                                </div>
+                                            </div>
+                                            <button type="submit" class="btn btn-gov w-100 shadow-sm">
+                                                Access Dashboard <i class="fas fa-sign-in-alt ms-2"></i>
+                                            </button>
+                                            <div class="text-center mt-3">
+                                                <a href="/auth/shop/register"
+                                                    class="text-decoration-none small fw-bold text-primary">New
+                                                    Shopkeeper? Register Here</a>
+                                            </div>
+                                        </form>
+                                    </div>
+
+                                    <!-- Official Login -->
+                                    <div class="tab-pane fade" id="pills-official" role="tabpanel">
+                                        <form action="/auth/officer/login" method="POST">
+                                            <div class="mb-3">
+                                                <label class="gov-label">Officer ID / Email</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text bg-light border-end-0"><i
+                                                            class="fas fa-user-shield text-muted"></i></span>
+                                                    <input type="text" name="username"
+                                                        class="form-control form-control-gov border-start-0"
+                                                        placeholder="Govt ID / Mobile / Email" required>
+                                                </div>
+                                            </div>
+                                            <div class="mb-4">
+                                                <label class="gov-label">Password</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text bg-light border-end-0"><i
+                                                            class="fas fa-lock text-muted"></i></span>
+                                                    <input type="password" name="password"
+                                                        class="form-control form-control-gov border-start-0"
+                                                        placeholder="Secure Password" required>
+                                                </div>
+                                            </div>
+                                            <button type="submit" class="btn btn-danger w-100 shadow-sm">
+                                                Official Login <i class="fas fa-building ms-2"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+
+                                <div class="gov-footer-text">
+                                    &copy; 2025 Ministry of Consumer Affairs, Food & Public Distribution
+                                </div>
+            </div>
+        </div>
+    </div>
+</div>

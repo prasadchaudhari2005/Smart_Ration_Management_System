@@ -1,0 +1,114 @@
+/* Government Standard Design System (GovDS) */
+:root {
+    --gov-orange: #FF9933;
+    --gov-green: #138808;
+    --gov-blue: #000080;
+    --gov-light-bg: #f8f9fa;
+    --gov-text-dark: #2c3e50;
+}
+
+.gov-card {
+    border: none;
+    border-top: 5px solid var(--gov-orange);
+    border-bottom: 5px solid var(--gov-green);
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    background: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+.gov-card::before {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background: var(--gov-blue);
+    opacity: 0.2;
+    border-radius: 0 0 4px 4px;
+}
+
+.gov-header {
+    text-align: center;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px dashed #ddd;
+}
+
+.gov-emblem-small {
+    width: 40px;
+    margin-bottom: 10px;
+}
+
+.gov-title {
+    color: var(--gov-blue);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+.gov-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 5px;
+    display: block;
+    text-transform: uppercase;
+}
+
+.form-control-gov {
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    padding: 12px;
+    font-weight: 500;
+    transition: all 0.3s;
+    background-color: #fdfdfd;
+}
+
+.form-control-gov:focus {
+    border-color: var(--gov-blue);
+    box-shadow: 0 0 0 3px rgba(0, 0, 128, 0.1);
+    background-color: #fff;
+}
+
+.btn-gov {
+    background: linear-gradient(to right, #000080, #1a237e);
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 12px;
+    border: none;
+    border-radius: 4px;
+    transition: transform 0.2s;
+}
+
+.btn-gov:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 128, 0.3);
+    color: #fff;
+}
+
+.gov-footer-text {
+    font-size: 0.75rem;
+    color: #777;
+    margin-top: 20px;
+    text-align: center;
+}
+
+/* Watermark Emblems for Forms */
+.gov-watermark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px;
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 0;
+}

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart PDS | Govt. of India</title>
+    <!-- Bootstrap CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/gov-theme.css"> <!-- Official Government Theme -->
+    <!-- Custom Premium CSS -->
+    <style>
+        :root {
+            --primary-color: #FF9933;
+            /* Saffron */
+            --secondary-color: #138808;
+            /* Green */
+            --accent-color: #000080;
+            /* Blue */
+            --light-bg: #f8f9fa;
+            --dark-text: #2c3e50;
+            --glass-bg: rgba(255, 255, 255, 0.95);
+            --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+            overflow-x: hidden;
+        }
+
+        /* Navbar with Glassmorphism */
+        .navbar-custom {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-bottom: 4px solid var(--primary-color);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            color: var(--accent-color) !important;
+            font-size: 1.8rem;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            color: #444 !important;
+            margin: 0 10px;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            background: linear-gradient(135deg, #FFFBF5 0%, #FFFFFF 50%, #F0FFF4 100%);
+            padding: 80px 0;
+            overflow: hidden;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: -webkit-linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        /* Buttons */
+        .btn-custom {
+            padding: 12px 35px;
+            font-weight: 700;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(to right, var(--primary-color), #ffad5c);
+            border: none;
+            color: white;
+        }
+
+        .btn-primary-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 153, 51, 0.4);
+            color: white;
+        }
+
+        .btn-secondary-custom {
+            background: white;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+        }
+
+        .btn-secondary-custom:hover {
+            background: var(--accent-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Features Cards */
+        .feature-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            transition: height 0.3s;
+            z-index: -1;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .feature-card:hover::before {
+            height: 100%;
+            opacity: 0.05;
+        }
+
+        .feature-icon-box {
+            width: 70px;
+            height: 70px;
+            background: #f0f7ff;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            color: var(--accent-color);
+            font-size: 28px;
+        }
+
+        /* Ticker */
+        .news-ticker {
+            background: var(--accent-color);
+            color: white;
+            padding: 12px 0;
+            font-size: 0.95rem;
+            font-weight: 500;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Stats */
+        .stat-item {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--secondary-color);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .delay-1 {
+            animation-delay: 0.1s;
+        }
+
+        .delay-2 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-3 {
+            animation-delay: 0.3s;
+        }
+    </style>
+    <!-- Font Awesome (CDN - Optional, I'll add text fallbacks if it fails) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="/">
+                <div class="me-3 p-2 bg-white rounded-circle shadow-sm d-flex align-items-center justify-content-center"
+                    style="width: 50px; height: 50px;">
+                    <i class="fas fa-landmark text-warning fa-2x"></i>
+                </div>
+                <div>
+                    <span class="d-block" style="font-size: 0.7em; color: #666; font-weight: 600;">Government of
+                        India</span>
+                    E-Ration Seva
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <% if (! (typeof user !=='undefined' && user && user.role==='shopkeeper' ) ) { %>
+                        <li class="nav-item"><a class="nav-link" href="/">
+                                <%= t('home') %>
+                            </a></li>
+                        <li class="nav-item"><a class="nav-link" href="/about">
+                                <%= t('about') %>
+                            </a></li>
+                        <li class="nav-item"><a class="nav-link" href="/services">
+                                <%= t('services') %>
+                            </a></li>
+                        <% } %>
+                            <% if (typeof user !=='undefined' && user) { %>
+                                <li class="nav-item ms-3">
+                                    <div class="dropdown">
+                                        <a class="btn btn-secondary-custom dropdown-toggle px-4 py-2" href="#"
+                                            role="button" data-bs-toggle="dropdown">
+                                            <%= user.name %>
+                                        </a>
+                                        <ul class="dropdown-menu dropdown-menu-end border-0 shadow mt-2"
+                                            style="border-radius: 12px;">
+                                            <li>
+                                                <% if(user.role==='citizen' ) { %>
+                                                    <a class="dropdown-item py-2"
+                                                        href="/dashboard/citizen">Dashboard</a>
+                                                    <% } else { %>
+                                                        <a class="dropdown-item py-2" href="/dashboard/shop">Shop
+                                                            Dashboard</a>
+                                                        <% } %>
+                                            </li>
+                                            <li>
+                                                <hr class="dropdown-divider">
+                                            </li>
+                                            <li><a class="dropdown-item text-danger py-2" href="/logout">
+                                                    <%= t('logout') %>
+                                                </a></li>
+                                        </ul>
+                                    </div>
+                                </li>
+                                <% } else { %>
+                                    <li class="nav-item ms-3">
+                                        <a class="btn btn-primary-custom" href="/login">Login / Register</a>
+                                    </li>
+                                    <% } %>
+                </ul>
+                <div class="d-flex ms-3">
+                    <a href="?lang=en"
+                        class="btn btn-sm btn-outline-dark me-1 <%= lang === 'en' ? 'active' : '' %>">🇺🇸 EN</a>
+                    <a href="?lang=hi"
+                        class="btn btn-sm btn-outline-dark me-1 <%= lang === 'hi' ? 'active' : '' %>">🇮🇳 HI</a>
+                    <a href="?lang=mr" class="btn btn-sm btn-outline-dark <%= lang === 'mr' ? 'active' : '' %>">🚩
+                        MR</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow-1">
+        <%- body %>
+    </main>
+
+    <footer class="text-center text-white mt-auto" style="background-color: #1a1a1a; padding: 50px 0;">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 text-start mb-4">
+                    <h5 class="fw-bold text-warning mb-3">E-Ration Seva</h5>
+                    <p class="text-white-50 small">Connecting millions of citizens to their entitled food rights using
+                        advanced digital infrastructure.</p>
+                </div>
+                <div class="col-md-4 text-start mb-4">
+                    <h5 class="fw-bold text-light mb-3">Quick Access</h5>
+                    <ul class="list-unstyled text-white-50 small">
+                        <li><a href="#" class="text-white-50 text-decoration-none mb-2 d-block">Check Card Status</a>
+                        </li>
+                        <li><a href="#" class="text-white-50 text-decoration-none mb-2 d-block">Locate Fair Price
+                                Shop</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">File a Complaint</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 text-start">
+                    <h5 class="fw-bold text-light mb-3">Government Links</h5>
+                    <div class="d-flex gap-3">
+                        <div class="bg-white p-2 rounded shadow-sm d-flex align-items-center">
+                            <i class="fas fa-laptop-code text-primary me-2"></i> <span
+                                class="fw-bold text-dark small">Digital India</span>
+                        </div>
+                        <div class="bg-white p-2 rounded shadow-sm d-flex align-items-center">
+                            <i class="fas fa-fingerprint text-danger me-2"></i> <span
+                                class="fw-bold text-dark small">Aadhaar</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-top border-secondary pt-4 mt-4">
+                <small class="text-white-50">&copy; <%= new Date().getFullYear() %> Department of Food & Public
+                        Distribution. All Rights Reserved.</small>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap CDN JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

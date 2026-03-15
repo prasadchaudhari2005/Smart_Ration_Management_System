@@ -1,0 +1,204 @@
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-2 bg-dark min-vh-100 text-white pt-4">
+            <h5 class="text-center mb-4 fw-bold">👮 Officer Panel</h5>
+            <div class="nav flex-column nav-pills" id="v-pills-tab" role="tablist">
+                <button class="nav-link active text-white text-start mb-2" id="v-pills-apps-tab" data-bs-toggle="pill"
+                    data-bs-target="#v-pills-apps" type="button"><i class="fas fa-file-alt me-2"></i> Applications
+                    <span class="badge bg-danger float-end">
+                        <%= applications.filter(a=> a.status === 'Pending').length %>
+                    </span>
+                </button>
+                <button class="nav-link text-white text-start mb-2" id="v-pills-complaints-tab" data-bs-toggle="pill"
+                    data-bs-target="#v-pills-complaints" type="button"><i class="fas fa-exclamation-triangle me-2"></i>
+                    Complaints
+                    <span class="badge bg-warning float-end text-dark">
+                        <%= complaints.filter(c=> c.status === 'pending').length %>
+                    </span>
+                </button>
+                <button class="nav-link text-white text-start mb-2" id="v-pills-evidence-tab" data-bs-toggle="pill"
+                    data-bs-target="#v-pills-evidence" type="button"><i class="fas fa-key me-2"></i> Evidence
+                    Locker</button>
+
+                <a href="/logout" class="nav-link text-danger text-start mt-5"><i class="fas fa-sign-out-alt me-2"></i>
+                    Logout</a>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="col-md-10 bg-light p-4">
+            <% if (success) { %>
+                <div class="alert alert-success">
+                    <%= success %>
+                </div>
+                <% } %>
+
+                    <div class="tab-content" id="v-pills-tabContent">
+
+                        <!-- Applications Tab -->
+                        <div class="tab-pane fade show active" id="v-pills-apps">
+                            <h3 class="fw-bold mb-4">📝 New Ration Card Applications</h3>
+                            <div class="card shadow-sm border-0">
+                                <div class="card-body p-0">
+                                    <table class="table table-hover mb-0 align-middle">
+                                        <thead class="bg-light">
+                                            <tr>
+                                                <th>ID</th>
+                                                <th>Applicant</th>
+                                                <th>Income</th>
+                                                <th>Type</th>
+                                                <th>Docs</th>
+                                                <th>Status</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <% applications.forEach(app=> { %>
+                                                <tr>
+                                                    <td>#<%= app.id %>
+                                                    </td>
+                                                    <td>
+                                                        <div class="fw-bold">
+                                                            <%= app.applicant_name %>
+                                                        </div>
+                                                        <small class="text-muted">
+                                                            <%= app.mobile_number %>
+                                                        </small>
+                                                    </td>
+                                                    <td>
+                                                        <%= app.annual_income %>
+                                                    </td>
+                                                    <td><span class="badge bg-info text-dark">
+                                                            <%= app.card_type %>
+                                                        </span></td>
+                                                    <td>
+                                                        <% if(app.income_certificate_path) { %>
+                                                            <a href="/<%= app.income_certificate_path %>"
+                                                                target="_blank"
+                                                                class="btn btn-sm btn-outline-primary"><i
+                                                                    class="fas fa-file-pdf"></i> View PDF</a>
+                                                            <% } else { %>
+                                                                <span class="text-muted small">No File</span>
+                                                                <% } %>
+                                                    </td>
+                                                    <td>
+                                                        <% if(app.status==='Pending' ) { %><span
+                                                                class="badge bg-warning text-dark">Pending</span>
+                                                            <% } %>
+                                                                <% if(app.status==='Approved' ) { %><span
+                                                                        class="badge bg-success">Approved</span>
+                                                                    <% } %>
+                                                                        <% if(app.status==='Rejected' ) { %><span
+                                                                                class="badge bg-danger">Rejected</span>
+                                                                            <% } %>
+                                                    </td>
+                                                    <td>
+                                                        <% if(app.status==='Pending' ) { %>
+                                                            <form action="/dashboard/officer/update-app" method="POST"
+                                                                class="d-inline">
+                                                                <input type="hidden" name="app_id"
+                                                                    value="<%= app.id %>">
+                                                                <button name="status" value="Approved"
+                                                                    class="btn btn-sm btn-success"><i
+                                                                        class="fas fa-check"></i></button>
+                                                                <button name="status" value="Rejected"
+                                                                    class="btn btn-sm btn-danger"><i
+                                                                        class="fas fa-times"></i></button>
+                                                            </form>
+                                                            <% } else { %>
+                                                                <small class="text-muted">Closed</small>
+                                                                <% } %>
+                                                    </td>
+                                                </tr>
+                                                <% }) %>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Complaints Tab -->
+                        <div class="tab-pane fade" id="v-pills-complaints">
+                            <h3 class="fw-bold mb-4">⚠️ User Complaints</h3>
+                            <div class="row">
+                                <% complaints.forEach(comp=> { %>
+                                    <div class="col-md-6 mb-3">
+                                        <div class="card border-0 shadow-sm h-100">
+                                            <div class="card-body">
+                                                <h6 class="fw-bold text-danger mb-2">Against: <%= comp.shop_name %>
+                                                </h6>
+                                                <p class="mb-2">
+                                                    <%= comp.description %>
+                                                </p>
+                                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                                    <small class="text-muted">
+                                                        <%= new Date(comp.created_at).toLocaleDateString() %>
+                                                    </small>
+
+                                                    <% if(comp.status==='pending' ) { %>
+                                                        <form action="/dashboard/officer/resolve-complaint"
+                                                            method="POST">
+                                                            <input type="hidden" name="complaint_id"
+                                                                value="<%= comp.id %>">
+                                                            <div class="btn-group btn-group-sm">
+                                                                <button name="status" value="investigating"
+                                                                    class="btn btn-warning">Investigate</button>
+                                                                <button name="status" value="resolved"
+                                                                    class="btn btn-success">Resolve</button>
+                                                                <button name="status" value="dismissed"
+                                                                    class="btn btn-secondary">Dismiss</button>
+                                                            </div>
+                                                        </form>
+                                                        <% } else { %>
+                                                            <span class="badge bg-secondary text-uppercase">
+                                                                <%= comp.status %>
+                                                            </span>
+                                                            <% } %>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <% }) %>
+                            </div>
+                        </div>
+
+                        <!-- Evidence Tab -->
+                        <div class="tab-pane fade" id="v-pills-evidence">
+                            <h3 class="fw-bold mb-4">🔒 Secured Evidence Locker</h3>
+                            <div class="alert alert-info">Access restricted to authorized personnel. All files are
+                                encrypted.</div>
+                            <table class="table table-dark table-hover rounded overflow-hidden">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Shop ID</th>
+                                        <th>Description</th>
+                                        <th>File</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% evidence.forEach(ev=> { %>
+                                        <tr>
+                                            <td>
+                                                <%= new Date(ev.created_at).toLocaleString() %>
+                                            </td>
+                                            <td>
+                                                <%= ev.shop_name || 'Unknown' %> (ID: <%= ev.shop_id %>)
+                                            </td>
+                                            <td>
+                                                <%= ev.description %>
+                                            </td>
+                                            <td><span
+                                                    class="badge bg-light text-dark font-monospace">ENCRYPTED_FILE_BLOB</span>
+                                            </td>
+                                        </tr>
+                                        <% }) %>
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+        </div>
+    </div>
+</div>

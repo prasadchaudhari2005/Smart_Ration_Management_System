@@ -1,0 +1,81 @@
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card card-custom">
+            <div class="card-body p-5">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3 class="fw-bold text-primary mb-0">📝 New Ration Card Application</h3>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="autoFillForm()">✨ Demo
+                        Fill</button>
+                </div>
+
+                <% if (success && success.length> 0) { %>
+                    <div class="alert alert-success">
+                        <%= success %>
+                    </div>
+                    <% } %>
+
+                        <form action="/services/apply" method="POST" enctype="multipart/form-data">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Head of Family Name</label>
+                                    <input type="text" class="form-control" name="head_name" id="head_name" required
+                                        placeholder="As per Aadhaar">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Mobile Number</label>
+                                    <input type="text" class="form-control" name="mobile" id="mobile" required
+                                        placeholder="10-digit Mobile">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Address</label>
+                                    <textarea class="form-control" name="address" id="address" rows="3"
+                                        required></textarea>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Annual Income</label>
+                                    <select class="form-select" name="income" id="income">
+                                        <option>
+                                            < 1 Lakh</option>
+                                        <option>1 Lakh - 2.5 Lakh</option>
+                                        <option>> 2.5 Lakh</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Card Type Requested</label>
+                                    <select class="form-select" name="card_type">
+                                        <option>Priority Household (PHH)</option>
+                                        <option>AAY</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Income Certificate (PDF Only)</label>
+                                    <div class="input-group">
+                                        <input type="file" class="form-control" name="income_certificate"
+                                            accept="application/pdf" required>
+                                        <a href="/sample_income.pdf" download class="btn btn-outline-secondary"
+                                            title="Download Dummy PDF for Testing">
+                                            <i class="fas fa-file-pdf"></i> Sample
+                                        </a>
+                                    </div>
+                                    <div class="form-text small text-muted">Upload your income certificate. (Use
+                                        "Sample" for testing)</div>
+                                </div>
+                                <div class="col-12 mt-4">
+                                    <button type="submit" class="btn btn-primary-custom w-100 py-3">Submit
+                                        Application</button>
+                                </div>
+                            </div>
+                        </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function autoFillForm() {
+        document.getElementById('head_name').value = "Ramesh Kumar";
+        document.getElementById('mobile').value = "9876543210";
+        document.getElementById('address').value = "H.No 123, Sector 4, MG Road, District Center";
+        document.getElementById('income').selectedIndex = 0; // < 1 Lakh
+    }
+</script>

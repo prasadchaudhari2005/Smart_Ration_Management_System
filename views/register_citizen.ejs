@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citizen Registration | E-Ration Seva</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/gov-theme.css">
+</head>
+
+<body class="gov-bg">
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="gov-card p-4 animate-up">
+                    <div class="gov-header mb-4">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg"
+                            class="gov-emblem-small" alt="Emblem">
+                        <h4 class="gov-title mt-2">New Citizen Registration</h4>
+                        <small class="text-uppercase text-muted fw-bold">Department of Food & Public
+                            Distribution</small>
+                    </div>
+
+                    <% if (typeof error !=='undefined' && error.length> 0) { %>
+                        <div class="alert alert-danger shadow-sm border-0 small py-2 fade show">
+                            <i class="fas fa-exclamation-circle me-2"></i>
+                            <%= error %>
+                        </div>
+                        <% } %>
+
+                            <form action="/auth/citizen/register" method="POST">
+                                <!-- 1. Head of Family Name -->
+                                <div class="mb-3">
+                                    <label class="gov-label text-uppercase small fw-bold">Head of Family Name</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-white border-end-0"><i
+                                                class="fas fa-user text-primary"></i></span>
+                                        <input type="text" name="name"
+                                            class="form-control form-control-gov border-start-0 ps-0"
+                                            placeholder="Enter Full Name" required>
+                                    </div>
+                                </div>
+
+                                <!-- 2. Mobile Number -->
+                                <div class="mb-3">
+                                    <label class="gov-label text-uppercase small fw-bold">Mobile Number</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-white border-end-0"><i
+                                                class="fas fa-mobile-alt text-success"></i></span>
+                                        <input type="text" name="mobile" maxlength="10"
+                                            class="form-control form-control-gov border-start-0 ps-0"
+                                            placeholder="10-digit Mobile" required
+                                            value="<%= typeof identifier !== 'undefined' && identifier.length === 10 ? identifier : '' %>">
+                                    </div>
+                                </div>
+
+                                <!-- 3. Aadhaar Number -->
+                                <div class="mb-3">
+                                    <label class="gov-label text-uppercase small fw-bold">Aadhaar Number</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-white border-end-0"><i
+                                                class="fas fa-fingerprint text-danger"></i></span>
+                                        <input type="text" name="aadhaar" maxlength="12"
+                                            class="form-control form-control-gov border-start-0 ps-0"
+                                            placeholder="12-digit Aadhaar" required
+                                            value="<%= typeof identifier !== 'undefined' && identifier.length === 12 ? identifier : '' %>">
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <!-- 4. Card Type -->
+                                    <div class="col-md-6 mb-3">
+                                        <label class="gov-label text-uppercase small fw-bold">Card Type</label>
+                                        <select name="card_type" class="form-select form-control-gov" required>
+                                            <option value="PHH" selected>PHH (Priority)</option>
+                                            <option value="AAY">AAY (Antyodaya)</option>
+                                            <option value="NPHH">NPHH (APL)</option>
+                                        </select>
+                                    </div>
+
+                                    <!-- 5. Members Count -->
+                                    <div class="col-md-6 mb-4">
+                                        <label class="gov-label text-uppercase small fw-bold">Family Members</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-white border-end-0"><i
+                                                    class="fas fa-users text-info"></i></span>
+                                            <input type="number" name="members_count" min="1" max="15"
+                                                class="form-control form-control-gov border-start-0 ps-0"
+                                                placeholder="count" required value="1">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 6. Create MPIN -->
+                                <div class="mb-4">
+                                    <label class="gov-label text-uppercase small fw-bold">Create 6-digit MPIN (For Quick
+                                        Login)</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-white border-end-0"><i
+                                                class="fas fa-key text-warning"></i></span>
+                                        <input type="password" name="mpin" maxlength="6" minlength="4"
+                                            class="form-control form-control-gov border-start-0 ps-0"
+                                            placeholder="Enter 6-digit MPIN" required
+                                            oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                                    </div>
+                                    <div class="form-text small text-muted">You can use this MPIN to login instead of
+                                        waiting for OTP.</div>
+                                </div>
+
+                                <button type="submit" class="btn w-100 shadow fw-bold text-white"
+                                    style="background: #000080; padding: 12px; border-radius: 6px;">
+                                    REGISTER CITIZEN ACCOUNT <i class="fas fa-check-circle ms-2"></i>
+                                </button>
+
+                                <div class="text-center mt-3">
+                                    <a href="/login" class="text-decoration-none small fw-bold text-muted">Already have
+                                        an account? Login</a>
+                                </div>
+                            </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

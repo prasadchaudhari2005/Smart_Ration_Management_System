@@ -1,0 +1,97 @@
+<div class="container my-5">
+    <div class="row">
+        <!-- Live Status Sidebar -->
+        <div class="col-md-4 mb-4">
+            <div class="card card-custom bg-white mb-4">
+                <div class="card-body text-center">
+                    <h5 class="fw-bold text-uppercase text-muted">Community Pulse</h5>
+                    <div class="row mt-3">
+                        <div class="col-6 border-end">
+                            <h2 class="text-success fw-bold">
+                                <%= stats ? stats.open_count : 15 %>
+                            </h2>
+                            <small>Shops Open</small>
+                        </div>
+                        <div class="col-6">
+                            <h2 class="text-danger fw-bold">
+                                <%= stats ? stats.closed_count : 2 %>
+                            </h2>
+                            <small>Reported Closed</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card card-custom bg-white">
+                <div class="card-header bg-warning text-dark fw-bold">
+                    📢 Update Shop Status
+                </div>
+                <div class="card-body">
+                    <form action="/services/community/status" method="POST">
+                        <div class="mb-3">
+                            <label class="form-label">Shop ID (Check Card)</label>
+                            <input type="number" name="shop_id" class="form-control" required placeholder="e.g. 1">
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button name="status" value="OPEN" class="btn btn-outline-success">✅ Report OPEN</button>
+                            <button name="status" value="CLOSED" class="btn btn-outline-danger">❌ Report CLOSED</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Community Wall -->
+        <div class="col-md-8">
+            <h3 class="fw-bold mb-4">RationWatch Community Wall 🗣️</h3>
+
+            <!-- Post Box -->
+            <div class="card card-custom mb-4">
+                <div class="card-body">
+                    <form action="/services/community/post" method="POST">
+                        <div class="input-group">
+                            <input type="text" name="content" class="form-control"
+                                placeholder="Share updates, issues, or help others..." required>
+                            <button class="btn btn-primary" type="submit">Post</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Posts Feed -->
+            <div class="feed-container">
+                <% if (posts.length> 0) { %>
+                    <% posts.forEach(post=> { %>
+                        <div class="card mb-3 border-0 shadow-sm" style="border-radius: 15px;">
+                            <div class="card-body">
+                                <h6 class="fw-bold text-primary mb-1">
+                                    <%= post.name %> <small class="text-muted fw-normal ms-2" style="font-size: 0.8em;">
+                                            <%= new Date(post.created_at).toLocaleString() %>
+                                        </small>
+                                </h6>
+                                <p class="card-text">
+                                    <%= post.content %>
+                                </p>
+                            </div>
+                        </div>
+                        <% }) %>
+                            <% } else { %>
+                                <p class="text-center text-muted">No discussions yet. Be the first to post!</p>
+                                <% } %>
+
+                                    <!-- Dummy Initial Post for Demo if empty -->
+                                    <% if (posts.length===0) { %>
+                                        <div class="card mb-3 border-0 shadow-sm" style="border-radius: 15px;">
+                                            <div class="card-body">
+                                                <h6 class="fw-bold text-primary mb-1">RationWatch Bot <small
+                                                        class="text-muted fw-normal ms-2" style="font-size: 0.8em;">Just
+                                                        Now</small></h6>
+                                                <p class="card-text">Welcome to the community wall! Discuss your ration
+                                                    issues here openly.</p>
+                                            </div>
+                                        </div>
+                                        <% } %>
+            </div>
+        </div>
+    </div>
+</div>

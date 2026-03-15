@@ -1,0 +1,619 @@
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card border-0 shadow-lg position-relative overflow-hidden"
+            style="border-radius: 16px; font-family: 'Segoe UI', sans-serif;">
+            <!-- Tri-color Strip -->
+            <div style="height: 6px; background: linear-gradient(90deg, #FF9933 0%, #FFFFFF 50%, #138808 100%);"></div>
+
+            <!-- Professional Header -->
+            <div class="bg-dark text-white p-3 d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg" height="36"
+                        class="me-2" style="filter: invert(1);">
+                    <div style="line-height: 1.1;">
+                        <h6 class="mb-0 text-uppercase fw-bold" style="letter-spacing: 0.5px; font-size: 0.85rem;">
+                            <%= t('govt_india') %>
+                        </h6>
+                        <small style="font-size: 0.6rem; color: #adb5bd; letter-spacing: 0.5px;">
+                            <%= t('dept_food') %>
+                        </small>
+                    </div>
+                </div>
+                <div class="text-end">
+                    <span class="badge border border-light rounded-pill fw-light" style="font-size: 0.65rem;">e-Ration
+                        Card</span>
+                </div>
+            </div>
+
+            <div class="card-body p-4"
+                style="background: radial-gradient(circle at top right, #f8f9fa 0%, #ffffff 100%);">
+
+                <!-- Main ID Section -->
+                <div class="d-flex justify-content-between align-items-start mb-4">
+                    <div class="position-relative text-center">
+                        <img src="https://ui-avatars.com/api/?name=<%= user.name %>&background=ffe0b2&color=d35400&size=128&bold=true"
+                            class="rounded-3 border border-2 border-secondary shadow-sm mb-2" width="85" height="85">
+                        <br>
+                        <span class="badge bg-success shadow-sm" style="font-size: 0.6rem;">ACTIVE HEAD</span>
+                    </div>
+
+                    <div class="text-end ps-3">
+                        <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+                        <div class="position-relative d-inline-block">
+                            <div id="qrcode" class="border p-1 bg-white rounded shadow-sm mb-1 d-inline-block"
+                                style="cursor: pointer;"></div>
+
+                            <!-- Preview Tooltip -->
+                            <div id="qr-preview"
+                                class="position-absolute bg-white shadow-lg rounded border border-warning p-2"
+                                style="display: none; top: 0; right: 110%; width: 280px; z-index: 1000; transform: translateY(-10%);">
+                                <div id="preview-content"></div>
+                            </div>
+                        </div>
+                        <small class="d-block text-muted" style="font-size: 0.55rem;">Hover to Scan</small>
+                        <script>
+                            (function () {
+                                // safely get values from EJS
+                                var userName = "<%= user.name.replace(/['"]/g, '') %> ";
+                                var cardNo = "<%= card.card_number %>";
+                                var members = "<%= card.members_count %>";
+                                var shopId = "<%= card.assigned_shop_id %>";
+                                var cardType = "<%= card.card_type %>";
+
+                                // Ultra-compact HTML for QR Data
+                                var miniHTML = '<div style="font-family:sans-serif;padding:10px;text-align:center;border:2px solid orange;border-radius:10px;background:#fff8e1"><h3>🇮🇳 E-RATION</h3><img src="https://ui-avatars.com/api/?name=' + encodeURIComponent(userName) + '&size=64&rounded=true" style="margin:10px 0"><h4>' + userName + '</h4><p style="font-size:12px">Card: <b>' + cardNo + '</b> | Type: <b>' + cardType + '</b></p><p style="font-size:12px">Members: <b>' + members + '</b> | Shop: <b>' + shopId + '</b></p><br><small style="color:green">✓ Verified Citizen</small></div>';
+
+                                // Generate Live URL for Mobile Scanning (Uses LAN IP instead of localhost)
+                                var serverIP = "<%= typeof serverIP !== 'undefined' ? serverIP : 'localhost' %>";
+                                var baseUrl = serverIP !== 'localhost' ? 'http://' + serverIP + ':3000' : window.location.origin;
+                                var liveUrl = baseUrl + '/digital-card/' + cardNo;
+
+                                var qrContainer = document.getElementById("qrcode");
+                                new QRCode(qrContainer, {
+                                    text: liveUrl, // Points to live URL
+                                    width: 128,
+                                    height: 128,
+                                    colorDark: "#000000",
+                                    colorLight: "#ffffff",
+                                    correctLevel: QRCode.CorrectLevel.M
+                                });
+
+                                // Debug: Show URL
+                                if (serverIP !== 'localhost') {
+                                    var debugEl = document.createElement('div');
+                                    debugEl.style.fontSize = '8px';
+                                    debugEl.style.color = '#333';
+                                    debugEl.style.marginTop = '2px';
+                                    debugEl.innerText = "IP: " + serverIP;
+                                    qrContainer.parentNode.nextElementSibling.appendChild(debugEl);
+                                }
+
+                                // Hover Logic
+                                var previewDiv = document.getElementById('qr-preview');
+                                var previewContent = document.getElementById('preview-content');
+
+                                qrContainer.addEventListener('mouseenter', function () {
+                                    previewContent.innerHTML = miniHTML;
+                                    previewDiv.style.display = 'block';
+                                    // Add animation class if needed
+                                    previewDiv.classList.add('animate__animated', 'animate__fadeIn');
+                                });
+
+                                qrContainer.addEventListener('mouseleave', function () {
+                                    previewDiv.style.display = 'none';
+                                });
+                            })();
+                        </script>
+
+                    </div>
+                </div>
+
+
+                <!-- Structured Data Grid -->
+                <div class="row g-0 border rounded-3 overflow-hidden mb-4 shadow-sm"
+                    style="border-color: #e9ecef !important;">
+                    <!-- Name Row -->
+                    <div class="col-12 bg-white border-bottom p-2">
+                        <small class="text-uppercase text-muted fw-bold d-block"
+                            style="font-size: 0.6rem; letter-spacing: 0.5px;">Head of Family</small>
+                        <div class="fw-bold text-dark text-uppercase">
+                            <%= user.name %>
+                        </div>
+                    </div>
+
+                    <!-- Grid Row 1 -->
+                    <div class="col-6 bg-light border-end border-bottom p-2">
+                        <small class="text-uppercase text-muted fw-bold d-block" style="font-size: 0.6rem;">Card
+                            No</small>
+                        <div class="font-monospace fw-bold text-primary">
+                            <%= card.card_number %>
+                        </div>
+                    </div>
+                    <div class="col-6 bg-light border-bottom p-2">
+                        <small class="text-uppercase text-muted fw-bold d-block"
+                            style="font-size: 0.6rem;">Scheme</small>
+                        <div class="fw-bold text-dark">
+                            <%= card.card_type %> <small class="text-muted">(<%= card.members_count %> Members)</small>
+                        </div>
+                    </div>
+
+                    <!-- Grid Row 2 -->
+                    <div class="col-6 bg-white border-end p-2">
+                        <small class="text-uppercase text-muted fw-bold d-block"
+                            style="font-size: 0.6rem;">Mobile</small>
+                        <div class="text-dark">
+                            <%= user.mobile_number %>
+                        </div>
+                    </div>
+                    <div class="col-6 bg-white p-2">
+                        <small class="text-uppercase text-muted fw-bold d-block" style="font-size: 0.6rem;">Aadhaar
+                            Ref</small>
+                        <div class="text-dark font-monospace">XXXX-<%= user.aadhaar_number ?
+                                user.aadhaar_number.slice(-4) : '####' %>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FPS Info Strip -->
+                <div class="alert alert-warning border-0 d-flex align-items-center p-2 mb-0 shadow-sm"
+                    style="background-color: #fff3cd;">
+                    <div class="bg-white rounded-circle p-2 shadow-sm me-3 text-warning">
+                        <i class="fas fa-store-alt"></i>
+                    </div>
+                    <div style="line-height: 1.25; min-width: 0;">
+                        <small class="text-uppercase text-muted" style="font-size: 0.6rem; font-weight: 700;">Linked
+                            Fair Price Shop</small>
+                        <div class="fw-bold text-dark text-truncate" style="font-size: 0.85rem;">
+                            <%= shop.shop_name %>
+                        </div>
+                        <small class="text-muted text-truncate d-block" style="font-size: 0.7rem;">
+                            <%= shop.location %>
+                        </small>
+                    </div>
+                </div>
+
+                <!-- Navigation & Rating Actions -->
+                <div class="row g-2 mt-2">
+                    <div class="col-6">
+                        <% if (shop.latitude && shop.longitude) { %>
+                            <a href="https://www.google.com/maps/dir/?api=1&destination=<%= shop.latitude %>,<%= shop.longitude %>"
+                                target="_blank" class="btn btn-outline-primary w-100 btn-sm shadow-sm"
+                                style="font-size: 0.7rem;">
+                                <i class="fas fa-location-arrow me-1"></i>
+                                <%= t('navigate') %>
+                            </a>
+                            <% } else { %>
+                                <button class="btn btn-outline-secondary w-100 btn-sm" disabled
+                                    style="font-size: 0.7rem;">
+                                    <i class="fas fa-map-marker-slash me-1"></i> Loc N/A
+                                </button>
+                                <% } %>
+                    </div>
+                    <div class="col-6">
+                        <button type="button" class="btn btn-outline-warning w-100 btn-sm shadow-sm text-dark"
+                            data-bs-toggle="modal" data-bs-target="#rateShopModal" style="font-size: 0.7rem;">
+                            <i class="fas fa-star me-1"></i>
+                            <%= t('rate_shop') %>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Donation Call to Action -->
+                <div class="mt-3">
+                    <button class="btn btn-success w-100 btn-sm shadow-sm" data-bs-toggle="modal"
+                        data-bs-target="#donateModal">
+                        <i class="fas fa-hand-holding-heart me-1"></i>
+                        <%= t('donate_ration') %>
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Hologram Footer Effect -->
+            <div class="card-footer p-1 border-0"
+                style="background: linear-gradient(90deg, #e9ecef 0%, #dee2e6 50%, #e9ecef 100%);">
+                <div class="d-flex justify-content-center align-items-center">
+                    <small class="text-muted fst-italic me-2" style="font-size: 0.6rem;">Digitally Signed &
+                        Validated</small>
+                    <i class="fas fa-check-circle text-primary" style="font-size: 0.7rem;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Right Column -->
+    <div class="col-md-8">
+
+        <!-- Slot Booking / Digital Queue Card -->
+        <div class="card card-custom mb-4 border-primary">
+            <div class="card-header bg-primary text-white fw-bold d-flex justify-content-between align-items-center">
+                <span><i class="fas fa-calendar-check me-2"></i>
+                    <%= t('digital_queue') %>
+                </span>
+                <% if(appointment) { %>
+                    <span class="badge bg-light text-primary">
+                        <%= t('booked') %>
+                    </span>
+                    <% } %>
+            </div>
+            <div class="card-body">
+                <% if (appointment) { %>
+                    <!-- Active Booking View -->
+                    <div class="text-center py-3">
+                        <h6 class="text-muted text-uppercase ls-1">
+                            <%= t('your_token') %>
+                        </h6>
+                        <h1 class="display-4 fw-bold text-primary mb-0">
+                            <%= appointment.token_id %>
+                        </h1>
+                        <p class="lead mb-1">
+                            <%= new Date(appointment.slot_time).toLocaleString('en-IN', { weekday: 'long' ,
+                                year: 'numeric' , month: 'short' , day: 'numeric' , hour: '2-digit' , minute: '2-digit'
+                                }) %>
+                        </p>
+                        <hr class="w-25 mx-auto my-3">
+                        <div class="alert alert-success d-inline-block py-1 px-3 mb-0">
+                            <i class="fas fa-check-circle me-1"></i>
+                            <%= t('sms_sent') %>
+                        </div>
+                        <p class="small text-muted mt-2 mb-0">
+                            <%= t('show_token_msg') %>
+                        </p>
+                    </div>
+                    <% } else { %>
+                        <!-- Booking Form -->
+                        <form action="/dashboard/citizen/book-slot" method="POST" class="row g-3 align-items-end">
+                            <input type="hidden" name="shop_id" value="<%= shop.id %>">
+                            <div class="col-md-5">
+                                <label class="form-label small fw-bold">
+                                    <%= t('select_date') %>
+                                </label>
+                                <!-- Simple logic: current date + 1 day min -->
+                                <input type="date" name="slot_date" class="form-control" required
+                                    min="<%= new Date().toISOString().split('T')[0] %>">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-bold">
+                                    <%= t('time_slot') %>
+                                </label>
+                                <select name="slot_time" class="form-select" required>
+                                    <option value="" selected disabled>
+                                        <%= t('choose') %>
+                                    </option>
+                                    <option value="09:00">09:00 AM - 10:00 AM</option>
+                                    <option value="10:00">10:00 AM - 11:00 AM</option>
+                                    <option value="11:00">11:00 AM - 12:00 PM</option>
+                                    <option value="13:00">01:00 PM - 02:00 PM</option>
+                                    <option value="16:00">04:00 PM - 05:00 PM</option>
+                                    <option value="17:00">05:00 PM - 06:00 PM</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <button type="submit" class="btn btn-primary w-100">
+                                    <i class="fas fa-ticket-alt me-1"></i>
+                                    <%= t('book_slot') %>
+                                </button>
+                            </div>
+                            <div class="col-12">
+                                <small class="text-muted"><i class="fas fa-info-circle me-1"></i> Booking a slot
+                                    guarantees
+                                    <%= t('guarantee_msg') %>
+                                </small>
+                            </div>
+                        </form>
+                        <% } %>
+            </div>
+        </div>
+
+        <div class="card card-custom mb-4">
+            <div class="card-header bg-white fw-bold text-success border-bottom-0">
+                📊 <%= t('monthly_entitlement') %> (<%= new Date().toLocaleString('default', { month: 'long' ,
+                        year: 'numeric' }) %>)
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered text-center align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>
+                                    <%= t('item') %>
+                                </th>
+                                <th>
+                                    <%= t('entitled') %>
+                                </th>
+                                <th>
+                                    <%= t('taken') %>
+                                </th>
+                                <th>
+                                    <%= t('remaining') %>
+                                </th>
+                                <th>
+                                    <%= t('status') %>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% const items=[ { name: t('rice') , key: 'rice' , unit: 'kg' }, { name: t('wheat') ,
+                                key: 'wheat' , unit: 'kg' }, { name: t('sugar') , key: 'sugar' , unit: 'kg' }, { name:
+                                t('oil') , key: 'oil' , unit: 'L' } ]; %>
+                                <% items.forEach(item=> {
+                                    let limit = entitlements[item.key + '_limit'];
+                                    // For PHH/NPHH, Rice/Wheat is per member. Sugar/Oil is Fixed per Card.
+                                    if(card.card_type !== 'AAY' && (item.key === 'rice' || item.key === 'wheat')) {
+                                    limit = limit * card.members_count;
+                                    }
+
+                                    let taken = transactions[item.key + '_issued'] || 0;
+                                    // Add Donated Amount to Taken
+                                    if(transactions.donated && transactions.donated[item.key + '_donated']) {
+                                    taken += parseFloat(transactions.donated[item.key + '_donated']);
+                                    }
+
+                                    let remaining = limit - taken;
+                                    %>
+                                    <tr>
+                                        <td class="fw-bold">
+                                            <%= item.name %>
+                                        </td>
+                                        <td>
+                                            <%= limit %>
+                                                <%= item.unit %>
+                                        </td>
+                                        <td class="text-danger">
+                                            <%= taken %>
+                                                <%= item.unit %>
+                                        </td>
+                                        <td class="text-success fw-bold">
+                                            <%= remaining %>
+                                                <%= item.unit %>
+                                        </td>
+                                        <td>
+                                            <% if (remaining <=0) { %>
+                                                <span class="badge bg-secondary">
+                                                    <%= t('collected') %>
+                                                </span>
+                                                <% } else { %>
+                                                    <span class="badge bg-warning text-dark">
+                                                        <%= t('pending') %>
+                                                    </span>
+                                                    <% } %>
+                                        </td>
+                                    </tr>
+                                    <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="card card-custom">
+            <div class="card-header bg-white fw-bold text-primary border-bottom-0">
+                🏪 <%= t('shop_stock') %>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-3">
+                        <h6 class="text-muted">
+                            <%= t('rice') %>
+                        </h6>
+                        <h4 class="<%= shop.rice_stock < 100 ? 'text-danger' : 'text-dark' %>">
+                            <%= shop.rice_stock %> kg
+                        </h4>
+                    </div>
+                    <div class="col-3">
+                        <h6 class="text-muted">
+                            <%= t('wheat') %>
+                        </h6>
+                        <h4 class="<%= shop.wheat_stock < 100 ? 'text-danger' : 'text-dark' %>">
+                            <%= shop.wheat_stock %> kg
+                        </h4>
+                    </div>
+                    <div class="col-3">
+                        <h6 class="text-muted">
+                            <%= t('sugar') %>
+                        </h6>
+                        <h4 class="<%= shop.sugar_stock < 50 ? 'text-danger' : 'text-dark' %>">
+                            <%= shop.sugar_stock %> kg
+                        </h4>
+                    </div>
+                    <div class="col-3">
+                        <h6 class="text-muted">
+                            <%= t('oil') %>
+                        </h6>
+                        <h4 class="<%= shop.oil_stock < 50 ? 'text-danger' : 'text-dark' %>">
+                            <%= shop.oil_stock %> L
+                        </h4>
+                    </div>
+                </div>
+                <% if (shop.rice_stock < 100 || shop.wheat_stock < 100) { %>
+                    <div class="alert alert-warning mt-3 mb-0">
+                        <small>⚠️ <%= t('low_stock_alert') %></small>
+                    </div>
+                    <% } %>
+            </div>
+        </div>
+
+        <!-- Recent Transactions -->
+        <div class="card card-custom mt-4">
+            <div class="card-header bg-white fw-bold text-dark border-bottom-0">
+                🕒 <%= t('recent_transactions') %>
+            </div>
+            <div class="card-body">
+                <% if (history.length> 0) { %>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>
+                                        <%= t('date') %>
+                                    </th>
+                                    <th>
+                                        <%= t('shop') %>
+                                    </th>
+                                    <th>
+                                        <%= t('items_issued') %>
+                                    </th>
+                                    <th>
+                                        <%= t('receipt') %>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% history.forEach(tx=> { %>
+                                    <tr>
+                                        <td>
+                                            <%= new Date(tx.transaction_date).toLocaleDateString() %>
+                                        </td>
+                                        <td>
+                                            <%= tx.shop_name %>
+                                        </td>
+                                        <td>
+                                            <% if(tx.rice_issued) { %> <span
+                                                    class="badge bg-light text-dark border">Rice:
+                                                    <%= tx.rice_issued %>
+                                                        kg
+                                                </span>
+                                                <% } %>
+                                                    <% if(tx.wheat_issued) { %> <span
+                                                            class="badge bg-light text-dark border">Wheat: <%=
+                                                                tx.wheat_issued %>kg</span>
+                                                        <% } %>
+                                                            <% if(tx.sugar_issued) { %> <span
+                                                                    class="badge bg-light text-dark border">Sugar: <%=
+                                                                        tx.sugar_issued %>kg</span>
+                                                                <% } %>
+                                                                    <% if(tx.oil_issued) { %> <span
+                                                                            class="badge bg-light text-dark border">Oil:
+                                                                            <%= tx.oil_issued %>L
+                                                                        </span>
+                                                                        <% } %>
+                                        </td>
+                                        <td>
+                                            <a href="/dashboard/receipt/<%= tx.id %>" target="_blank"
+                                                class="btn btn-sm btn-outline-primary">
+                                                <i class="fas fa-download"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                    <% } else { %>
+                        <p class="text-muted text-center my-3">
+                            <%= t('no_transactions') %>
+                        </p>
+                        <% } %>
+            </div>
+        </div>
+
+        <!-- My Complaints Section -->
+        <div class="card card-custom mt-4">
+            <div class="card-header bg-white fw-bold text-danger border-bottom-0">
+                📢 My Complaints
+            </div>
+            <div class="card-body">
+                <% if (complaints && complaints.length> 0) { %>
+                    <ul class="list-group list-group-flush">
+                        <% complaints.forEach(c=> { %>
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <div>
+                                    <small class="text-muted d-block">
+                                        <%= new Date(c.created_at).toLocaleDateString() %>
+                                    </small>
+                                    <span class="text-dark">
+                                        <%= c.description %>
+                                    </span>
+                                </div>
+                                <span
+                                    class="badge rounded-pill <%= c.status === 'resolved' ? 'bg-success' : 'bg-warning text-dark' %>">
+                                    <%= c.status.toUpperCase() %>
+                                </span>
+                            </li>
+                            <% }) %>
+                    </ul>
+                    <% } else { %>
+                        <p class="text-muted text-center my-2">
+                            <%= t('no_complaints') %>
+                        </p>
+                        <% } %>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Donation Modal -->
+<div class="modal fade" id="donateModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title"><i class="fas fa-hand-holding-heart me-2"></i>
+                    <%= t('donate_cause') %>
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <form action="/dashboard/citizen/donate" method="POST">
+                <div class="modal-body">
+                    <p class="text-muted">
+                        <%= t('donate_desc') %>
+                    </p>
+                    <div class="mb-3">
+                        <label class="form-label">Rice (kg)</label>
+                        <input type="number" name="rice_donate" class="form-control" placeholder="0">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Wheat (kg)</label>
+                        <input type="number" name="wheat_donate" class="form-control" placeholder="0">
+                    </div>
+                    <div class="form-text">This will be deducted from your monthly quota and sent to <strong>PM Care
+                            Fund</strong></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success">Confirm Donation</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Rating Modal -->
+<div class="modal fade" id="rateShopModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Rate <%= shop.shop_name %>
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form action="/dashboard/citizen/rate-shop" method="POST">
+                <div class="modal-body text-center">
+                    <input type="hidden" name="shop_id" value="<%= shop.id %>">
+                    <div class="mb-3">
+                        <label class="form-label">How was your experience?</label>
+                        <div class="d-flex justify-content-center gap-3 display-6 text-warning">
+                            <!-- Simple Star Selection (Just a dropdown or radios for simplicity in EJS without complex JS) -->
+                            <select name="rating" class="form-select w-50 mx-auto">
+                                <option value="5">⭐⭐⭐⭐⭐ (Excellent)</option>
+                                <option value="4">⭐⭐⭐⭐ (Good)</option>
+                                <option value="3">⭐⭐⭐ (Average)</option>
+                                <option value="2">⭐⭐ (Poor)</option>
+                                <option value="1">⭐ (Terrible)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <textarea name="comment" class="form-control" placeholder="Optional comments..."
+                            rows="2"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Submit Rating</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,102 @@
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card card-custom p-4">
+            <div class="text-center mb-4">
+                <div class="icon-box bg-light text-primary mx-auto rounded-circle d-flex align-items-center justify-content-center mb-3"
+                    style="width: 70px; height: 70px;">
+                    <i class="fas fa-search fa-2x"></i>
+                </div>
+                <h3 class="fw-bold">Track Application Status</h3>
+                <p class="text-muted">Enter your reference details below</p>
+            </div>
+
+            <form action="/services/status" method="POST">
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Select Service Type</label>
+                    <select class="form-select" name="type" required>
+                        <option value="application">Ration Card Application</option>
+                        <option value="complaint">Grievance / Complaint</option>
+                    </select>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold">Reference ID / Mobile Number</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white"><i class="fas fa-hashtag text-muted"></i></span>
+                        <input type="text" class="form-control" name="ref_id"
+                            placeholder="Enter Application ID or Mobile" required>
+                    </div>
+                    <div class="form-text">check using your Mobile Number used during application.</div>
+                </div>
+
+                <button type="submit" class="btn btn-primary-custom w-100 py-2">Check Status</button>
+            </form>
+
+            <% if (result) { %>
+                <div class="mt-4 animate-up">
+                    <div class="card border-0 bg-light">
+                        <div class="card-body">
+                            <h5 class="fw-bold border-bottom pb-2 mb-3">Search Result</h5>
+
+                            <% if (result.found) { %>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="text-muted">Reference ID:</span>
+                                    <span class="fw-bold">#<%= result.data.id %></span>
+                                </div>
+
+                                <% if (result.type==='application' ) { %>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span class="text-muted">Applicant:</span>
+                                        <span>
+                                            <%= result.data.applicant_name %>
+                                        </span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span class="text-muted">Mobile:</span>
+                                        <span>
+                                            <%= result.data.mobile_number %>
+                                        </span>
+                                    </div>
+                                    <% } else { %>
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span class="text-muted">Shop ID:</span>
+                                            <span>
+                                                <%= result.data.shop_id %>
+                                            </span>
+                                        </div>
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span class="text-muted">Issue:</span>
+                                            <span class="text-truncate" style="max-width: 150px;">
+                                                <%= result.data.description %>
+                                            </span>
+                                        </div>
+                                        <% } %>
+
+                                            <div
+                                                class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+                                                <span class="text-muted">Current Status:</span>
+                                                <% let badgeClass='bg-secondary' ; let
+                                                    status=result.data.status.toLowerCase(); if(status==='approved' ||
+                                                    status==='resolved' ) badgeClass='bg-success' ;
+                                                    if(status==='rejected' || status==='dismissed' )
+                                                    badgeClass='bg-danger' ; if(status==='pending' ||
+                                                    status==='investigating' ) badgeClass='bg-warning text-dark' ; %>
+                                                    <span class="badge <%= badgeClass %> px-3 py-2 text-uppercase">
+                                                        <%= result.data.status %>
+                                                    </span>
+                                            </div>
+                                            <% } else { %>
+                                                <div class="text-center text-danger py-3">
+                                                    <i class="fas fa-times-circle fs-1 mb-2"></i>
+                                                    <p class="mb-0 fw-bold">No Record Found</p>
+                                                    <small>Please check your details and try again.</small>
+                                                </div>
+                                                <% } %>
+                        </div>
+                    </div>
+                </div>
+                <% } %>
+
+        </div>
+    </div>
+</div>

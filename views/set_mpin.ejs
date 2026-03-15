@@ -1,0 +1,52 @@
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="gov-card p-4 animate-up">
+            <div class="gov-header">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg"
+                    class="gov-emblem-small" alt="Emblem">
+                <h4 class="gov-title mt-2">Set Your MPIN</h4>
+                <p class="text-muted small">Create a secure 6-digit PIN for faster logins</p>
+            </div>
+
+            <form action="/auth/citizen/set-mpin" method="POST">
+
+                <div class="mb-4">
+                    <label class="gov-label text-uppercase small fw-bold">Create 6-Digit MPIN</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0"><i
+                                class="fas fa-key text-warning"></i></span>
+                        <input type="password" name="mpin" maxlength="6"
+                            class="form-control form-control-gov border-start-0 ps-0" placeholder="******" required
+                            style="font-size: 1.1rem; letter-spacing: 2px;"
+                            oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="gov-label text-uppercase small fw-bold">Confirm MPIN</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0"><i
+                                class="fas fa-check-circle text-success"></i></span>
+                        <input type="password" name="confirm_mpin" maxlength="6"
+                            class="form-control form-control-gov border-start-0 ps-0" placeholder="******" required
+                            style="font-size: 1.1rem; letter-spacing: 2px;"
+                            oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                    </div>
+                </div>
+
+                <div class="alert alert-info small border-0 shadow-sm">
+                    <i class="fas fa-info-circle me-1"></i> You can use this MPIN to login directly next time.
+                </div>
+
+                <button type="submit" class="btn btn-gov w-100 shadow-sm py-3 mt-2">
+                    Set MPIN & Continue <i class="fas fa-arrow-right ms-2"></i>
+                </button>
+            </form>
+
+            <div class="text-center mt-3">
+                <a href="/dashboard/citizen" class="text-decoration-none small text-muted">Skip for now</a>
+            </div>
+
+        </div>
+    </div>
+</div>

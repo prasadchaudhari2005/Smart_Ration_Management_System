@@ -1,0 +1,71 @@
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="gov-card p-4 animate-up">
+                <!-- Govt Header -->
+                <div class="gov-header">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg"
+                        class="gov-emblem-small" alt="Emblem">
+                    <h4 class="gov-title mt-2">Aadhaar Authentication</h4>
+                    <div class="d-flex justify-content-center align-items-center mt-2">
+                        <i class="fas fa-mobile-alt text-muted me-2"></i>
+                        <span class="text-muted small">OTP Sent to +91 ******<%= phone.slice(-4) %></span>
+                    </div>
+                </div>
+
+                <% if (error && error.length> 0) { %>
+                    <div class="alert alert-danger shadow-sm border-0 small py-2 fade show">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <%= error %>
+                    </div>
+                    <% } %>
+
+                        <% if (success && success.length> 0) { %>
+                            <div class="alert alert-success shadow-sm border-0 small py-2 fade show">
+                                <i class="fas fa-check-circle me-2"></i>
+                                <%= success %>
+                            </div>
+                            <% } %>
+
+                                <!-- Demo OTP Hint (Only visible in Dev Mode ideally, but keeping for user clarity for now) -->
+                                <!-- <div class="text-center mb-4">
+                    <span class="badge bg-light text-dark border"><i class="fas fa-info-circle me-1"></i> Check your SMS for real OTP</span>
+                </div> -->
+
+                                <form
+                                    action="<%= typeof verifyUrl !== 'undefined' ? verifyUrl : '/auth/citizen/verify' %>"
+                                    method="POST" class="text-center">
+                                    <div class="mb-4">
+                                        <label class="gov-label mb-3">Enter 6-Digit OTP</label>
+                                        <div class="d-flex justify-content-center">
+                                            <input type="text" name="otp_input"
+                                                class="form-control form-control-gov text-center fw-bold text-primary"
+                                                placeholder="• • • • • •" maxlength="6" required
+                                                style="letter-spacing: 0.8em; font-size: 1.5rem; width: 80%; border: 2px solid #e9ecef;"
+                                                onfocus="this.style.borderColor='#FF9933'; this.style.boxShadow='0 0 0 4px rgba(255,153,51,0.1)'"
+                                                onblur="this.style.borderColor='#e9ecef'; this.style.boxShadow='none'"
+                                                autocomplete="one-time-code" inputmode="numeric">
+                                        </div>
+                                        <div class="form-text small mt-2 text-muted">
+                                            <i class="fas fa-clock me-1"></i> Valid for 10 minutes
+                                        </div>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-gov w-100 shadow-sm py-3">
+                                        Verifiy & Proceed <i class="fas fa-arrow-right ms-2"></i>
+                                    </button>
+                                </form>
+
+                                <div class="text-center mt-4 border-top pt-3">
+                                    <a href="/login" class="text-decoration-none text-muted small fw-bold">
+                                        <i class="fas fa-arrow-left me-1"></i> Back to Login
+                                    </a>
+                                </div>
+            </div>
+
+            <div class="gov-footer-text mt-3">
+                Secure Aadhaar-based Authentication Gateway
+            </div>
+        </div>
+    </div>
+</div>

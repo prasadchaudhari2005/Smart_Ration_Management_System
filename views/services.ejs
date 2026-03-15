@@ -1,0 +1,191 @@
+<div class="container py-5">
+    <!-- Back Button (Left Aligned) -->
+    <div class="mb-3">
+        <% if (typeof user !=='undefined' && user) { %>
+            <a href="<%= user.role === 'citizen' ? '/dashboard/citizen' : '/dashboard/shop' %>"
+                class="btn btn-secondary shadow-sm rounded-pill mt-2 px-4 transition-scale">
+                <i class="fas fa-arrow-left me-2"></i> Back to Dashboard
+            </a>
+            <% } else { %>
+                <a href="/" class="btn btn-secondary shadow-sm rounded-pill mt-2 px-4 transition-scale">
+                    <i class="fas fa-home me-2"></i> Back to Home
+                </a>
+                <% } %>
+    </div>
+
+    <!-- Title (Centered) -->
+    <div class="text-center mb-5">
+        <h2 class="display-4 fw-bold text-success">Our Services</h2>
+        <p class="lead text-muted">Comprehensive digital solutions for food security.</p>
+    </div>
+
+    <% if (typeof user !=='undefined' && user && user.role==='shopkeeper' ) { %>
+        <!-- SHOPKEEPER SERVICES GRID -->
+        <div class="row g-4">
+            <!-- Service 1: Customer Notices -->
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm hover-shadow transition">
+                    <div class="card-body text-center p-4">
+                        <div class="icon-box bg-warning-light text-warning mb-4 mx-auto rounded-circle d-flex align-items-center justify-content-center"
+                            style="width: 80px; height: 80px; background-color: #fffaf0;">
+                            <i class="fas fa-bullhorn fa-2x"></i>
+                        </div>
+                        <h4 class="fw-bold">Announcements</h4>
+                        <p class="text-muted mt-3">Post updates for your assigned citizens regarding stock availability,
+                            shop holidays, or distribution times.</p>
+                        <a href="/services/community" class="btn btn-outline-warning mt-3 btn-sm rounded-pill px-4">Post
+                            Updates</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 2: Shop Status -->
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm hover-shadow transition">
+                    <div class="card-body text-center p-4">
+                        <div class="icon-box bg-info-light text-info mb-4 mx-auto rounded-circle d-flex align-items-center justify-content-center"
+                            style="width: 80px; height: 80px; background-color: #e0f7fa;">
+                            <i class="fas fa-door-open fa-2x"></i>
+                        </div>
+                        <h4 class="fw-bold">Shop Status</h4>
+                        <p class="text-muted mt-3">Update your shop's open/closed status in real-time to inform
+                            beneficiaries and avoid crowding.</p>
+                        <a href="/services/community" class="btn btn-outline-info mt-3 btn-sm rounded-pill px-4">Update
+                            Status</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 3: Supply Chain Tracking -->
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm hover-shadow transition">
+                    <div class="card-body text-center p-4">
+                        <div class="icon-box bg-danger-light text-danger mb-4 mx-auto rounded-circle d-flex align-items-center justify-content-center"
+                            style="width: 80px; height: 80px; background-color: #ffebee;">
+                            <i class="fas fa-truck-loading fa-2x"></i>
+                        </div>
+                        <h4 class="fw-bold">Incoming Supply</h4>
+                        <p class="text-muted mt-3">Track the real-time location of delivery trucks from the FCI godown
+                            to
+                            your shop.</p>
+                        <a href="/services/tracking" class="btn btn-outline-danger mt-3 btn-sm rounded-pill px-4">Track
+                            Delivery</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <% } else { %>
+            <!-- CITIZEN / GUEST SERVICES GRID -->
+            <div class="row g-4">
+                <!-- Service 1: Ration Card Management -->
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm hover-shadow transition">
+                        <div class="card-body text-center p-4">
+                            <div class="icon-box bg-primary-light text-primary mb-4 mx-auto rounded-circle d-flex align-items-center justify-content-center"
+                                style="width: 80px; height: 80px; background-color: #e6f0ff;">
+                                <i class="fas fa-id-card fa-2x"></i>
+                            </div>
+                            <h4 class="fw-bold">Ration Card Management</h4>
+                            <p class="text-muted mt-3">Apply for new cards, update family member details, and check
+                                application status online.</p>
+                            <a href="/services/apply"
+                                class="btn btn-outline-primary mt-3 btn-sm rounded-pill px-4">Apply
+                                Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 2: Shop Locator -->
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm hover-shadow transition">
+                        <div class="card-body text-center p-4">
+                            <div class="icon-box bg-success-light text-success mb-4 mx-auto rounded-circle d-flex align-items-center justify-content-center"
+                                style="width: 80px; height: 80px; background-color: #e6fffa;">
+                                <i class="fas fa-store fa-2x"></i>
+                            </div>
+                            <h4 class="fw-bold">Fair Price Shop Locator</h4>
+                            <p class="text-muted mt-3">Locate the nearest government-approved Fair Price Shop (FPS) and
+                                get
+                                navigation.</p>
+                            <a href="/services/shops" class="btn btn-outline-success mt-3 btn-sm rounded-pill px-4">Find
+                                Shop</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 3: Grievance -->
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm hover-shadow transition">
+                        <div class="card-body text-center p-4">
+                            <div class="icon-box bg-warning-light text-warning mb-4 mx-auto rounded-circle d-flex align-items-center justify-content-center"
+                                style="width: 80px; height: 80px; background-color: #fffaf0;">
+                                <i class="fas fa-comments fa-2x"></i>
+                            </div>
+                            <h4 class="fw-bold">Grievance Redressal</h4>
+                            <p class="text-muted mt-3">File complaints regarding rationing issues, dealer misconduct, or
+                                quality concerns.</p>
+                            <a href="/services/complaint"
+                                class="btn btn-outline-warning mt-3 btn-sm rounded-pill px-4">File
+                                Complaint</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 4: Calculator -->
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm hover-shadow transition">
+                        <div class="card-body text-center p-4">
+                            <div class="icon-box bg-info-light text-info mb-4 mx-auto rounded-circle d-flex align-items-center justify-content-center"
+                                style="width: 80px; height: 80px; background-color: #e0f7fa;">
+                                <i class="fas fa-calculator fa-2x"></i>
+                            </div>
+                            <h4 class="fw-bold">Entitlement Calculator</h4>
+                            <p class="text-muted mt-3">Calculate your monthly eligibility for food grains based on your
+                                card
+                                type.</p>
+                            <a href="/services/calculator"
+                                class="btn btn-outline-info mt-3 btn-sm rounded-pill px-4">Calculate</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 5: Supply Chain -->
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm hover-shadow transition">
+                        <div class="card-body text-center p-4">
+                            <div class="icon-box bg-danger-light text-danger mb-4 mx-auto rounded-circle d-flex align-items-center justify-content-center"
+                                style="width: 80px; height: 80px; background-color: #ffebee;">
+                                <i class="fas fa-truck fa-2x"></i>
+                            </div>
+                            <h4 class="fw-bold">Supply Chain Tracking</h4>
+                            <p class="text-muted mt-3">Monitor the movement of food grains from FCI godowns to Fair
+                                Price
+                                Shops.</p>
+                            <a href="/services/tracking"
+                                class="btn btn-outline-danger mt-3 btn-sm rounded-pill px-4">Track
+                                Supply</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 6: Check Status -->
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm hover-shadow transition">
+                        <div class="card-body text-center p-4">
+                            <div class="icon-box bg-secondary-light text-secondary mb-4 mx-auto rounded-circle d-flex align-items-center justify-content-center"
+                                style="width: 80px; height: 80px; background-color: #f3f4f6;">
+                                <i class="fas fa-search-location fa-2x"></i>
+                            </div>
+                            <h4 class="fw-bold">Check Status</h4>
+                            <p class="text-muted mt-3">Track the real-time status of your Ration Card Application or
+                                Grievance.</p>
+                            <a href="/services/status"
+                                class="btn btn-outline-secondary mt-3 btn-sm rounded-pill px-4">Track
+                                Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <% } %>
+</div>
